@@ -1,0 +1,21 @@
+@if (!isLoginPage()) {
+  <ems-sidebar
+    [pageTitle]="pageTitle()"
+    [user]="vm.user()"
+    (logout)="vm.logout()"
+  >
+    <router-outlet></router-outlet>
+  </ems-sidebar>
+} @else {
+  <router-outlet></router-outlet>
+}
+
+@if (notificationService.notification(); as currentNotification) {
+  <ems-popup-notification
+    [type]="currentNotification.type"
+    [title]="currentNotification.title || ''"
+    [message]="currentNotification.message"
+    [duration]="currentNotification.duration ?? 4000"
+    (close)="notificationService.clearNotification()"
+  ></ems-popup-notification>
+}
